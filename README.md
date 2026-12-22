@@ -2,8 +2,7 @@
 
 An end-to-end machine learning project that goes beyond predicting customer churn to explore how businesses can use churn probabilities to make more informed, cost-conscious customer retention decisions.
 
-**[Live Application](YOUR_RENDER_URL)** | **[GitHub Repository](YOUR_GITHUB_URL)**
-
+**[Live Application](https://customer-churn-prediction-vpmi.onrender.com/)** |
 ---
 
 ## 1. Business Problem: Predicting Churn Is Only Half the Problem
@@ -26,7 +25,7 @@ The objective of this project was therefore not simply to maximise classificatio
 
 ## 2. Approach: From Business Understanding to Model Development
 
-### Step 1 — Understanding the Customer Data
+### Step 1: Understanding the Customer Data
 
 Used the Telco Customer Churn dataset, containing 7,043 customer records with demographic, subscription, service usage and billing information.
 
@@ -41,7 +40,7 @@ Exploratory Data Analysis was performed to understand how customer characteristi
 
 This helped frame churn as a customer behaviour prediction problem rather than simply a classification exercise.
 
-### Step 2 — Data Preparation and Feature Engineering
+### Step 2: Data Preparation and Feature Engineering
 
 Prepared the dataset for machine learning by:
 
@@ -51,7 +50,7 @@ Prepared the dataset for machine learning by:
 - Applying one-hot encoding to categorical variables such as contract type, internet service and payment method.
 - Preparing a consistent set of 26 model features.
 
-### Step 3 — Model Development and Evaluation
+### Step 3: Model Development and Evaluation
 
 Experimented with three classification algorithms:
 
@@ -68,7 +67,7 @@ Since the dataset is imbalanced, accuracy alone was not considered sufficient. M
 - **F1-score:** Balance between precision and recall.
 - **PR-AUC:** How effectively the model ranks churners ahead of non-churners across different thresholds.
 
-Hyperparameter optimisation used stratified five-fold cross-validation, with Average Precision as the scoring metric.
+Hyperparameter optimisation used stratified five-fold cross-validation, with PR-AUC as the scoring metric.
 
 ### Model Comparison
 
@@ -114,15 +113,15 @@ The default XGBoost classification threshold of **0.5** was used for this strate
 
 | Metric | Expensive Campaign | Cheaper Campaign |
 |---|---:|---:|
-| Accuracy | 79.06% | 76.22% |
-| Precision | **72.04%** | 54.13% |
-| Recall | 35.54% | **72.94%** |
-| F1-score | 0.476 | **0.621** |
+| Accuracy | 79.63% | 76.22% |
+| Precision | **65.95%** | 54.13% |
+| Recall | 49.33% | **72.94%** |
+| F1-score | 0.564 | **0.621** |
 | PR-AUC | 0.636 | 0.636 |
 
 **Business interpretation:**
 
-- The expensive campaign strategy identifies a more selective group of high-risk customers, with approximately 72% precision.
+- The expensive campaign strategy identifies a more selective group of high-risk customers, with approximately 66% precision.
 - The cheaper campaign strategy identifies a much larger proportion of actual churners, achieving approximately 73% recall.
 - Both strategies use the same underlying model. The difference comes from how its probability predictions are converted into business decisions.
 
@@ -145,7 +144,7 @@ The application:
 
 | Churn Probability | Recommendation |
 |---|---|
-| ≥ 0.78265244 | Costly Retention Programme |
+| ≥ 0.7068294 | Costly Retention Programme |
 | ≥ 0.5 | Cheap Retention Programme |
 | < 0.5 | No Retention Programme |
 
@@ -219,7 +218,7 @@ customer-churn-prediction/
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_URL
+git clone https://github.com/borderduck/customer-churn-prediction
 cd customer-churn-prediction
 ```
 
@@ -242,21 +241,7 @@ Open the application at:
 http://127.0.0.1:5000/
 ```
 
-## 9. Limitations and Future Scope
-
-The current application predicts the likelihood of churn, but a high-risk customer is not necessarily a customer who can be persuaded to stay.
-
-The retention recommendations are based on probability thresholds and an assumed difference in campaign costs. Actual campaign effectiveness and optimal budget allocation have not yet been established using intervention data.
-
-Potential extensions include:
-
-- **Uplift Modelling:** Identify customers whose churn behaviour is most likely to change as a result of a retention intervention.
-- **Customer Lifetime Value (CLV):** Incorporate expected customer value when prioritising retention expenditure.
-- **Campaign ROI Optimisation:** Integrate campaign costs, customer value and intervention effectiveness to estimate expected business returns.
-- **Model Explainability:** Use SHAP to understand the factors contributing to individual churn predictions.
-- **Monitoring:** Track model performance and prediction quality as new customer data becomes available.
-
-## 10. Key Takeaway
+## 9. Key Takeaway
 
 This project explores the transition from predictive modelling to business-oriented decision support.
 
