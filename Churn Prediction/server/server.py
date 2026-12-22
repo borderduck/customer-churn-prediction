@@ -33,4 +33,4 @@ def predict():
 
 if __name__ == '__main__':
     print('Starting server for Customer Churn prediction...')
-    app.run(debug=True)
+    app.run(debug=False)
